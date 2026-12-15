@@ -119,8 +119,6 @@
     .steps > li:not(:last-child)::after { content: ""; display: block; width: 1px; height: 88px; margin: 28px 0 28px 23px; background: #393939; }
     .steps h3 { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; font-size: 30px; font-weight: 700; margin-bottom: 10px; }
     .steps h3 svg { width: 46px; height: 46px; fill: none; stroke: #fff; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-    .controllers-link { border: 0; padding: 0; background: none; color: var(--luxio-mint); }
-    .controllers-link:hover { text-decoration: underline; }
     .controllers-dialog { width: min(1080px, calc(100% - 32px)); max-height: calc(100% - 48px); margin: auto; padding: 24px; border: 1px solid #393939; border-radius: 16px; background: #111; color: #fff; box-shadow: 0 24px 80px #0009; }
     .controllers-dialog::backdrop { background: #000b; backdrop-filter: blur(6px); }
     .controllers-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
@@ -252,7 +250,7 @@
       <ol class="steps" role="list">
         <li>
           <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>Shop for hardware</h3>
-          <p>Buy an ESP32-based LED controller, a power supply and a LED strip. <button class="controllers-link" type="button" aria-haspopup="dialog" aria-controls="controllers-dialog">Recommended controllers »</button></p>
+          <p>Buy an ESP32-based LED controller, a power supply and a LED strip. <a class="controllers-link" href="#recommended-controllers" aria-haspopup="dialog" aria-controls="controllers-dialog">Recommended controllers »</a></p>
           <ul class="strip-types" aria-label="Supported ESP32 boards" role="list">
             <li>ESP32</li><li>ESP32-S3</li><li title="Requires at least 8 MB flash. Arduino 4 development SDK; hardware testing pending.">ESP32-S31</li><li>ESP32-C3</li><li>ESP32-C5</li><li>ESP32-C6</li>
           </ul>
@@ -383,7 +381,7 @@
     </div>
     <p class="controllers-footnote">All ESP32-family controllers on <a href="https://kno.wled.ge/basics/compatible-controllers/" target="_blank" rel="noopener noreferrer">WLED’s compatible controllers list</a> should in theory work with Luxio if they can be flashed over USB.</p>
   </dialog>
-  <script src="./assets/controllers.js?v=4" defer></script>
+  <script src="./assets/controllers.js?v=5" defer></script>
   <script src="./assets/galleries.js?v=3" defer></script>
   <script type="module" src="./assets/preview.js?v=5"></script>
 </body>

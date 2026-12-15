@@ -1,16 +1,38 @@
 const controllersDialog = document.querySelector('#controllers-dialog');
 const controllersLink = document.querySelector('.controllers-link');
 
-controllersLink.addEventListener('click', () => controllersDialog.showModal());
-controllersDialog.querySelector('.controllers-close').addEventListener('click', () => controllersDialog.close());
+if (location.hash === controllersLink.hash) controllersDialog.showModal();
+window.addEventListener('hashchange', () => {
+  if (location.hash === controllersLink.hash) controllersDialog.showModal();
+  else controllersDialog.close();
+});
+controllersLink.addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  history.pushState({ openedControllers: true }, '', controllersLink.hash);
+  controllersDialog.showModal();
+});
+function closeControllers() {
+  controllersDialog.close();
+  if (location.hash === controllersLink.hash) {
+    if (history.state?.openedControllers) history.back();
+    else history.replaceState(history.state, '', location.href.split('#')[0]);
+  }
+}
+controllersDialog.querySelector('.controllers-close').addEventListener('click', closeControllers);
+controllersDialog.addEventListener('cancel', event => {
+  event.preventDefault();
+  closeControllers();
+});
 controllersDialog.addEventListener('close', () => {
+  if (controllersDialog.open) return;
   hideControllerTip();
-  controllersLink.focus();
+  controllersLink.focus({ preventScroll: true });
 });
 controllersDialog.addEventListener('click', event => {
   const bounds = controllersDialog.getBoundingClientRect();
   if (event.target === controllersDialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) {
-    controllersDialog.close();
+    closeControllers();
   }
 });
 

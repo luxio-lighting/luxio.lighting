@@ -121,7 +121,7 @@
     .steps h3 svg { width: 46px; height: 46px; fill: none; stroke: #fff; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
     .controllers-link { border: 0; padding: 0; background: none; color: var(--luxio-mint); }
     .controllers-link:hover { text-decoration: underline; }
-    .controllers-dialog { width: min(960px, calc(100% - 32px)); max-height: calc(100% - 48px); margin: auto; padding: 24px; border: 1px solid #393939; border-radius: 16px; background: #111; color: #fff; box-shadow: 0 24px 80px #0009; }
+    .controllers-dialog { width: min(1080px, calc(100% - 32px)); max-height: calc(100% - 48px); margin: auto; padding: 24px; border: 1px solid #393939; border-radius: 16px; background: #111; color: #fff; box-shadow: 0 24px 80px #0009; }
     .controllers-dialog::backdrop { background: #000b; backdrop-filter: blur(6px); }
     .controllers-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
     .controllers-heading h2 { font-size: 26px; line-height: 1.3; }
@@ -131,14 +131,25 @@
     .controllers-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 16px; white-space: nowrap; }
     .controllers-table th, .controllers-table td { padding: 14px 12px; border-bottom: 1px solid #292929; }
     .controllers-table th { font-weight: 600; }
-    .controllers-table th button { display: inline-flex; align-items: center; gap: 6px; border: 0; padding: 0; background: none; color: #fff; }
-    .sort-arrow { width: 16px; height: 16px; flex-shrink: 0; color: #666; }
-    .controllers-table th[aria-sort] .sort-arrow { color: var(--luxio-mint); }
+    .controllers-table button { display: inline-flex; align-items: center; gap: 6px; border: 0; padding: 0; background: none; color: #fff; vertical-align: middle; }
+    .controller-help { display: inline-flex; vertical-align: middle; position: relative; }
+    .controller-help button { width: 26px; height: 28px; justify-content: center; }
+    .controller-help button span { border: 1.5px solid currentColor; border-radius: 50%; width: 16px; height: 16px; color: #aaa; font: bold 12px/14px Arial, sans-serif; }
+    .controller-help:is(:hover, :has(:focus-visible), .open):not(.dismissed) button span { color: var(--luxio-mint); }
+    .controller-help:is(:hover, :has(:focus-visible), .open):not(.dismissed) [role="tooltip"] { display: block; }
+    .controller-help [role="tooltip"] { display: none; position: absolute; z-index: 1; top: 100%; right: 0; width: 280px; padding: 12px 14px; border: 1px solid #444; border-radius: 10px; background: #222; box-shadow: 0 6px 24px #0009; color: #eee; font-size: 14px; font-weight: 500; line-height: 1.5; white-space: normal; }
+    @media (max-width: 1100px) {
+      .controller-help { position: static; }
+      .controller-help [role="tooltip"] { top: auto; margin-top: 28px; right: 12px; width: min(280px, calc(100% - 24px)); }
+    }
+    tbody tr:nth-last-child(-n+2) .controller-help [role="tooltip"] { top: auto; margin-top: 0; transform: translateY(-100%); }
+    .sort-arrow { width: 16px; height: 16px; flex-shrink: 0; color: var(--luxio-mint); }
+    .controllers-table th:not([aria-sort]) .sort-arrow { display: none; }
     .controllers-table th[aria-sort="ascending"] .sort-down,
     .controllers-table th[aria-sort="descending"] .sort-up { display: none; }
     .controllers-table td { color: #aaa; }
     .controllers-table tr:last-child td { border-bottom: 0; }
-    .controllers-table .relay-yes { color: var(--luxio-mint); }
+    .controllers-table .feature-yes { color: var(--luxio-mint); }
     .controllers-footnote { margin: 20px 0 0; color: #888; font-size: 14px; line-height: 1.6; text-align: left; }
     html:has(.controllers-dialog[open]) { overflow: hidden; }
     .strip-types { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; list-style: none; }
@@ -241,7 +252,7 @@
       <ol class="steps" role="list">
         <li>
           <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>Shop for hardware</h3>
-          <p>Buy an ESP32-based LED controller, a power supply and a LED strip. <button class="controllers-link" type="button" aria-haspopup="dialog" aria-controls="controllers-dialog">Recommended Controllers »</button></p>
+          <p>Buy an ESP32-based LED controller, a power supply and a LED strip. <button class="controllers-link" type="button" aria-haspopup="dialog" aria-controls="controllers-dialog">Recommended controllers »</button></p>
           <ul class="strip-types" aria-label="Supported ESP32 boards" role="list">
             <li>ESP32</li><li>ESP32-S3</li><li title="Requires at least 8 MB flash. Arduino 4 development SDK; hardware testing pending.">ESP32-S31</li><li>ESP32-C3</li><li>ESP32-C5</li><li>ESP32-C6</li>
           </ul>
@@ -329,26 +340,50 @@
     <div class="controllers-table-wrap" role="region" aria-label="Recommended controllers, sortable by column" tabindex="0">
       <table class="controllers-table">
         <thead><tr>
-          <th scope="col"><button type="button">Manufacturer <svg class="sort-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="sort-up" d="M4.5 13V3m-3 3 3-3 3 3"/><path class="sort-down" d="M11.5 3v10m-3-3 3 3 3-3"/></svg></button></th>
+          <th scope="col" aria-sort="ascending"><button type="button">Manufacturer <svg class="sort-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="sort-up" d="M4.5 13V3m-3 3 3-3 3 3"/><path class="sort-down" d="M11.5 3v10m-3-3 3 3 3-3"/></svg></button></th>
           <th scope="col"><button type="button">Model <svg class="sort-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="sort-up" d="M4.5 13V3m-3 3 3-3 3 3"/><path class="sort-down" d="M11.5 3v10m-3-3 3 3 3-3"/></svg></button></th>
           <th scope="col"><button type="button">ESP32 Variant <svg class="sort-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="sort-up" d="M4.5 13V3m-3 3 3-3 3 3"/><path class="sort-down" d="M11.5 3v10m-3-3 3 3 3-3"/></svg></button></th>
           <th scope="col"><button type="button" title="Sort by maximum input voltage">Voltage <svg class="sort-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="sort-up" d="M4.5 13V3m-3 3 3-3 3 3"/><path class="sort-down" d="M11.5 3v10m-3-3 3 3 3-3"/></svg></button></th>
-          <th scope="col"><button type="button">Relay <svg class="sort-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="sort-up" d="M4.5 13V3m-3 3 3-3 3 3"/><path class="sort-down" d="M11.5 3v10m-3-3 3 3 3-3"/></svg></button></th>
-          <th scope="col"><button type="button">Link <svg class="sort-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="sort-up" d="M4.5 13V3m-3 3 3-3 3 3"/><path class="sort-down" d="M11.5 3v10m-3-3 3 3 3-3"/></svg></button></th>
+          <th scope="col"><button type="button">Relay <svg class="sort-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="sort-up" d="M4.5 13V3m-3 3 3-3 3 3"/><path class="sort-down" d="M11.5 3v10m-3-3 3 3 3-3"/></svg></button>
+            <span class="controller-help">
+              <button type="button" aria-label="About Relay" aria-describedby="relay-help"><span aria-hidden="true">i</span></button>
+              <span role="tooltip" id="relay-help">A relay cuts power to the LED strip when you switch it off, reducing standby power use.</span>
+            </span>
+          </th>
+          <th scope="col"><button type="button">Button <svg class="sort-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="sort-up" d="M4.5 13V3m-3 3 3-3 3 3"/><path class="sort-down" d="M11.5 3v10m-3-3 3 3 3-3"/></svg></button>
+            <span class="controller-help">
+              <button type="button" aria-label="About Button" aria-describedby="button-help"><span aria-hidden="true">i</span></button>
+              <span role="tooltip" id="button-help">Use an onboard button to toggle the lights or cycle through presets. Luxio needs a button wired to a GPIO input.</span>
+            </span>
+          </th>
+          <th scope="col"><button type="button">Matter <svg class="sort-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="sort-up" d="M4.5 13V3m-3 3 3-3 3 3"/><path class="sort-down" d="M11.5 3v10m-3-3 3 3 3-3"/></svg></button>
+            <span class="controller-help">
+              <button type="button" aria-label="About Matter" aria-describedby="matter-help"><span aria-hidden="true">i</span></button>
+              <span role="tooltip" id="matter-help">Matter connects Luxio to smart home platforms like Apple Home and Google Home over Wi-Fi. A checkmark means the board has at least 2 MB of PSRAM for Matter.</span>
+            </span>
+          </th>
         </tr></thead>
         <tbody>
-          <tr><td>WEMOS</td><td>S3 mini</td><td>ESP32-S3</td><td data-sort="5">5V</td><td data-sort="0" aria-label="No relay">—</td><td><a href="https://www.wemos.cc/en/latest/s3/s3_mini.html" target="_blank" rel="noopener noreferrer" aria-label="WEMOS S3 mini product page">View »</a></td></tr>
-          <tr><td>WEMOS</td><td>C3 pico</td><td>ESP32-C3</td><td data-sort="5">5V</td><td data-sort="0" aria-label="No relay">—</td><td><a href="https://www.wemos.cc/en/latest/c3/c3_pico.html" target="_blank" rel="noopener noreferrer" aria-label="WEMOS C3 pico product page">View »</a></td></tr>
-          <tr><td>WEMOS</td><td>C3 mini</td><td>ESP32-C3</td><td data-sort="5">5V</td><td data-sort="0" aria-label="No relay">—</td><td><a href="https://www.wemos.cc/en/latest/c3/c3_mini.html" target="_blank" rel="noopener noreferrer" aria-label="WEMOS C3 mini product page">View »</a></td></tr>
-          <tr><td>WEMOS</td><td>D32</td><td>ESP32</td><td data-sort="5">5V</td><td data-sort="0" aria-label="No relay">—</td><td><a href="https://www.wemos.cc/en/latest/d32/d32.html" target="_blank" rel="noopener noreferrer" aria-label="WEMOS D32 product page">View »</a></td></tr>
-          <tr><td>GLEDOPTO</td><td>GL-C-016WL-D</td><td>ESP32</td><td data-sort="24">5V — 24V</td><td data-sort="1" class="relay-yes" aria-label="Relay included">✓</td><td><a href="https://www.gledopto.eu/gledopto-esp32-wled-uart_1" target="_blank" rel="noopener noreferrer" aria-label="GLEDOPTO GL-C-016WL-D product page">View »</a></td></tr>
-          <tr><td>Various</td><td>ESP32-S3 Super Mini</td><td>ESP32-S3</td><td data-sort="5">5V</td><td data-sort="0" aria-label="No relay">—</td><td><a href="https://www.aliexpress.com/w/wholesale-esp32-s3-super-mini.html" target="_blank" rel="noopener noreferrer" aria-label="Search AliExpress for ESP32-S3 Super Mini">View »</a></td></tr>
+          <tr><td>Apollo Automation</td><td><a href="https://apolloautomation.com/products/mled-1-mini-led-controller" target="_blank" rel="noopener noreferrer">MLED-1</a></td><td>ESP32</td><td data-sort="5">5V</td><td data-sort="0" aria-label="No relay">—</td><td data-sort="0" aria-label="No control button">—</td><td data-sort="1" class="feature-yes" aria-label="Matter supported">✓</td></tr>
+          <tr><td>GLEDOPTO</td><td><a href="https://www.gledopto.eu/gledopto-esp32-wled-uart_1" target="_blank" rel="noopener noreferrer">GL-C-016WL-D</a></td><td>ESP32</td><td data-sort="24">5V — 24V</td><td data-sort="1" class="feature-yes" aria-label="Relay included">✓</td><td data-sort="1" class="feature-yes" aria-label="Function button on GPIO0" title="Function button on GPIO0">✓</td><td data-sort="0" aria-label="Less than 2 MB of PSRAM">—</td></tr>
+          <tr><td>Various</td><td><a href="https://www.aliexpress.com/w/wholesale-esp32-s3-super-mini.html" target="_blank" rel="noopener noreferrer">ESP32-S3 Super Mini</a></td><td>ESP32-S3</td><td data-sort="5">5V</td><td data-sort="0" aria-label="No relay">—</td><td data-sort="1" class="feature-yes" aria-label="BOOT on GPIO0" title="BOOT on GPIO0">✓</td>
+            <td data-sort="1" class="feature-yes" aria-label="Matter supported">✓
+              <span class="controller-help">
+                <button type="button" aria-label="Matter on the ESP32-S3 Super Mini" aria-describedby="super-mini-matter-help"><span aria-hidden="true">i</span></button>
+                <span role="tooltip" id="super-mini-matter-help">For Matter on the ESP32-S3 Super Mini, look for the ESP32-S3FH4R2 chip.</span>
+              </span>
+            </td>
+          </tr>
+          <tr><td>WEMOS</td><td><a href="https://www.wemos.cc/en/latest/s3/s3_mini.html" target="_blank" rel="noopener noreferrer">S3 mini</a></td><td>ESP32-S3</td><td data-sort="5">5V</td><td data-sort="0" aria-label="No relay">—</td><td data-sort="1" class="feature-yes" aria-label="BOOT on GPIO0" title="BOOT on GPIO0">✓</td><td data-sort="1" class="feature-yes" aria-label="Matter supported">✓</td></tr>
+          <tr><td>WEMOS</td><td><a href="https://www.wemos.cc/en/latest/c3/c3_pico.html" target="_blank" rel="noopener noreferrer">C3 pico</a></td><td>ESP32-C3</td><td data-sort="5">5V</td><td data-sort="0" aria-label="No relay">—</td><td data-sort="1" class="feature-yes" aria-label="BOOT on GPIO9" title="BOOT on GPIO9">✓</td><td data-sort="0" aria-label="Less than 2 MB of PSRAM">—</td></tr>
+          <tr><td>WEMOS</td><td><a href="https://www.wemos.cc/en/latest/c3/c3_mini.html" target="_blank" rel="noopener noreferrer">C3 mini</a></td><td>ESP32-C3</td><td data-sort="5">5V</td><td data-sort="0" aria-label="No relay">—</td><td data-sort="1" class="feature-yes" aria-label="BOOT on GPIO9" title="BOOT on GPIO9">✓</td><td data-sort="0" aria-label="Less than 2 MB of PSRAM">—</td></tr>
+          <tr><td>WEMOS</td><td><a href="https://www.wemos.cc/en/latest/d32/d32.html" target="_blank" rel="noopener noreferrer">D32</a></td><td>ESP32</td><td data-sort="5">5V</td><td data-sort="0" aria-label="No relay">—</td><td data-sort="0" aria-label="No control button">—</td><td data-sort="0" aria-label="Less than 2 MB of PSRAM">—</td></tr>
         </tbody>
       </table>
     </div>
     <p class="controllers-footnote">All ESP32-family controllers on <a href="https://kno.wled.ge/basics/compatible-controllers/" target="_blank" rel="noopener noreferrer">WLED’s compatible controllers list</a> should in theory work with Luxio if they can be flashed over USB.</p>
   </dialog>
-  <script src="./assets/controllers.js" defer></script>
+  <script src="./assets/controllers.js?v=4" defer></script>
   <script src="./assets/galleries.js?v=3" defer></script>
   <script type="module" src="./assets/preview.js?v=5"></script>
 </body>

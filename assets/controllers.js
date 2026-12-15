@@ -3,7 +3,10 @@ const controllersLink = document.querySelector('.controllers-link');
 
 controllersLink.addEventListener('click', () => controllersDialog.showModal());
 controllersDialog.querySelector('.controllers-close').addEventListener('click', () => controllersDialog.close());
-controllersDialog.addEventListener('close', () => controllersLink.focus());
+controllersDialog.addEventListener('close', () => {
+  hideControllerTip();
+  controllersLink.focus();
+});
 controllersDialog.addEventListener('click', event => {
   const bounds = controllersDialog.getBoundingClientRect();
   if (event.target === controllersDialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) {
@@ -11,10 +14,47 @@ controllersDialog.addEventListener('click', event => {
   }
 });
 
+const controllerHelp = controllersDialog.querySelectorAll('.controller-help');
+function hideControllerTip() {
+  for (const help of controllerHelp) {
+    help.classList.remove('open');
+    help.classList.toggle('dismissed', help.matches(':hover, :focus-within'));
+  }
+}
+
+for (const help of controllerHelp) {
+  const button = help.querySelector('button');
+  help.addEventListener('mouseenter', () => help.classList.remove('dismissed'));
+  button.addEventListener('focus', () => help.classList.remove('dismissed'));
+  button.addEventListener('blur', () => help.classList.remove('open'));
+  button.addEventListener('click', event => {
+    if (event.pointerType === 'mouse') {
+      help.classList.remove('dismissed');
+      return;
+    }
+    const wasOpen = help.classList.contains('open');
+    hideControllerTip();
+    help.classList.toggle('open', !wasOpen);
+    help.classList.toggle('dismissed', wasOpen);
+  });
+}
+controllersDialog.addEventListener('pointerdown', event => {
+  if (!event.target.closest('.controller-help')) hideControllerTip();
+});
+controllersDialog.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  if (![...controllerHelp].some(help => help.querySelector('[role="tooltip"]').offsetWidth)) return;
+  event.preventDefault();
+  hideControllerTip();
+});
+controllersDialog.querySelector('.controllers-table-wrap').addEventListener('scroll', () => {
+  if (controllersDialog.querySelector('.controller-help.open')) hideControllerTip();
+});
+
 const controllerHeaders = [...controllersDialog.querySelectorAll('th')];
 const controllerRows = controllersDialog.querySelector('tbody');
 for (const [column, header] of controllerHeaders.entries()) {
-  header.querySelector('button').addEventListener('click', () => {
+  header.querySelector(':scope > button').addEventListener('click', () => {
     const direction = header.getAttribute('aria-sort') === 'ascending' ? -1 : 1;
     for (const other of controllerHeaders) other.removeAttribute('aria-sort');
     header.setAttribute('aria-sort', direction === 1 ? 'ascending' : 'descending');
@@ -23,8 +63,8 @@ for (const [column, header] of controllerHeaders.entries()) {
       const left = a.cells[column];
       const right = b.cells[column];
       if (left.dataset.sort !== undefined) return direction * (Number(left.dataset.sort) - Number(right.dataset.sort));
-      const leftText = left.querySelector('a')?.href ?? left.textContent.trim();
-      const rightText = right.querySelector('a')?.href ?? right.textContent.trim();
+      const leftText = left.textContent.trim();
+      const rightText = right.textContent.trim();
       return direction * leftText.localeCompare(rightText, 'en', { numeric: true, sensitivity: 'base' });
     });
     controllerRows.append(...rows);
